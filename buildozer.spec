@@ -3,11 +3,9 @@ title = Session Desktop
 package.name = sessiondesktop
 package.domain = org.sessiondesktop
 source.dir = .
-source.include_exts = py,png,jpg,kv,atlas,json
+source.include_exts = py,png,jpg,jpeg,kv,atlas,json,ttf,otf,gif,webp
 source.exclude_dirs = tests,bin,.buildozer,.github
 version = 1.0.0
-# ffpyplayer потрібен для вбудованого відеоплеєра (збирається довго). Якщо збірка падає - приберіть його зі списку:
-# відео тоді не відтворюватиметься, решта працює.
 requirements = python3,kivy==2.3.0,telethon,pyaes,rsa,pyasn1,sqlite3,openssl,android,pyjnius
 icon.filename = %(source.dir)s/icon.png
 orientation = portrait
@@ -19,6 +17,7 @@ android.ndk = 25b
 android.archs = arm64-v8a
 android.accept_sdk_license = True
 android.allow_backup = False
+p4a.branch = v2024.01.21
 
 [buildozer]
 log_level = 2
