@@ -22,18 +22,18 @@ jobs:
       - name: Install Buildozer
         run: |
           python -m pip install --upgrade pip
-          pip install --upgrade buildozer cython==0.29.36 virtualenv
+          pip install buildozer==1.5.0 cython==0.29.36 virtualenv
 
-      - name: First run (downloads SDK and NDK, may stop at aidl)
+      - name: First run (downloads SDK and NDK, may fail at aidl)
         run: buildozer -v android debug || true
 
-      - name: Put working build-tools into Buildozer SDK
+      - name: Install stable build-tools into Buildozer SDK
         run: |
           SDK=$HOME/.buildozer/android/platform/android-sdk
-          mkdir -p $SDK/build-tools
-          BT=$(ls $ANDROID_HOME/build-tools | grep -v rc | sort -V | tail -1)
-          echo "Using build-tools $BT"
-          cp -r $ANDROID_HOME/build-tools/$BT $SDK/build-tools/$BT
+          SM=$(find $SDK -name sdkmanager -type f | head -1)
+          echo "sdkmanager: $SM"
+          yes | $SM --sdk_root=$SDK --licenses || true
+          $SM --sdk_root=$SDK "build-tools;33.0.2" "platforms;android-33"
           ls $SDK/build-tools
 
       - name: Build APK
