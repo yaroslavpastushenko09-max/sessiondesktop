@@ -24,6 +24,18 @@ jobs:
           python -m pip install --upgrade pip
           pip install --upgrade buildozer cython==0.29.36 virtualenv
 
+      - name: First run (downloads SDK and NDK, may stop at aidl)
+        run: buildozer -v android debug || true
+
+      - name: Put working build-tools into Buildozer SDK
+        run: |
+          SDK=$HOME/.buildozer/android/platform/android-sdk
+          mkdir -p $SDK/build-tools
+          BT=$(ls $ANDROID_HOME/build-tools | grep -v rc | sort -V | tail -1)
+          echo "Using build-tools $BT"
+          cp -r $ANDROID_HOME/build-tools/$BT $SDK/build-tools/$BT
+          ls $SDK/build-tools
+
       - name: Build APK
         run: buildozer -v android debug
 
